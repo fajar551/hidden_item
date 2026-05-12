@@ -1,0 +1,79 @@
+Build Laravel Online Store API for technical assessment.
+Use transaction + lockForUpdate to prevent negative stock during flash sale.
+Include concurrent functional test.
+Use clean code and recruiter-grade structure.
+
+FULLSTACK ENGINEER ASESSMENT TEST
+
+GENERAL REQUIREMENTS
+These are the general requirements that you must follow:
+1. You may use any of the following languages: PHP.
+2. Your work must be submitted in the form of the source code that is located in a public Git
+repository.
+3. Your code must be clean, concise, properly commented, and easily readable.
+4. Bonus points are awarded for:
+ Meaningful commit messages.
+ Publicly accessible API.
+
+Bertindak sebagai Senior PHP Engineer sedang mengerjakan technical assessment.
+
+Buat program CLI PHP Native (tanpa framework) untuk game Hidden Item.
+
+Requirements:
+
+Grid berisi:
+obstacle
+. clear path
+X starting player
+Item tersembunyi di clear path
+Dari posisi X, pemain bergerak:
+Up/North A langkah
+Right/East B langkah
+Down/South C langkah
+Output daftar coordinate yang mungkin menjadi lokasi item
+Bonus: tampilkan grid dengan posisi probable item ditandai $
+
+Technical expectations:
+
+PHP CLI Native
+Clean OOP structure
+Readable code
+Easy to run with php hidden-item.php
+Accept CLI input for A B C
+Handle invalid moves, obstacle, out of bounds
+Add comments and README
+
+Fokus pada problem solving, clean code, dan kandidat level senior.
+
+🔥 Cara Menang Dari Kandidat Lain
+
+Jangan cuma bikin jalan.
+
+Tambahkan:
+
+✅ Good CLI UX
+php hidden-item.php 2 3 1
+
+Output:
+
+Possible Coordinates:
+(2,3)
+(3,3)
+
+Grid:
+. . . #
+. # . $
+X . . $
+# . . .
+✅ Unit Test
+
+Kalau sempat:
+
+php tests.php
+✅ README.md
+
+Cara run, contoh output, logic explanation.
+
+🚫 Jangan Pakai Laravel Kalau:
+
+Task kecil CLI begini.
