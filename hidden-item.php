@@ -13,16 +13,26 @@ foreach (glob(__DIR__ . '/src/*.php') ?: [] as $file) {
 }
 
 /**
- * Default assessment-style grid (same layout as the brief; top-right opened so B=3 fits).
+ * Default grid: official TASK 2 layout (8×6) from the assessment brief.
  * Coordinates in output are 1-based (row, col), row 1 = top.
  */
 function default_grid_string(): string
 {
+    $path = __DIR__ . DIRECTORY_SEPARATOR . 'grids' . DIRECTORY_SEPARATOR . 'task2-official.txt';
+    if (is_readable($path)) {
+        $raw = file_get_contents($path);
+        if ($raw !== false) {
+            return $raw;
+        }
+    }
+
     return <<<GRID
-. . . .
-. # . .
-X . . .
-# . . .
+########
+#......#
+#.###..#
+#...#.##
+#X#....#
+########
 GRID;
 }
 
@@ -43,8 +53,8 @@ Options:
   -h, --help
 
 Examples:
-  php hidden-item.php 2 3 1
-  php hidden-item.php 1 1 1 --grid=grids/sample.txt
+  php hidden-item.php 1 2 1
+  php hidden-item.php 2 3 1 --grid=grids/instruksi-match.txt
 TXT;
     fwrite(STDERR, $msg . "\n");
 }

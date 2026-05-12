@@ -1,6 +1,6 @@
 # Hidden Item (PHP CLI)
 
-Native PHP CLI assessment: given a grid with obstacles ( `#` ), clear paths ( `.` ), and a start marker ( `X` ), the player moves **A** steps **North**, then **B** **East**, then **C** **South**. The program prints every **clear path** coordinate that can still hide the item.
+Native PHP CLI for **TASK 2: HIDDEN ITEM**: the bundled **default map** is the official **8×6** layout from the brief (see `grids/task2-official.txt`). The player moves **A** steps **North**, then **B** **East**, then **C** **South**. The program prints every **probable** clear-path coordinate where the hidden item may lie, and (by default) the bonus grid with `$` markers.
 
 ## How to run
 
@@ -16,12 +16,12 @@ Optional:
 Examples:
 
 ```bash
-php hidden-item.php 2 3 1
+php hidden-item.php 1 2 1
 php hidden-item.php 2 3 1 --grid=grids/instruksi-match.txt
 php hidden-item.php 1 1 1 --grid=grids/sample.txt
 ```
 
-The second command reproduces the brief’s sample coordinates `(2,3)` and `(3,3)` for `A=2 B=3 C=1` using a tighter obstacle layout.
+The first line uses the **official** default grid. The second line is a small alternate map that returns exactly `(2,3)` and `(3,3)` for `2 3 1` (useful for comparing with the Indonesian brief’s numeric example).
 
 ## Logic (brief)
 
@@ -44,8 +44,5 @@ php tests.php
 
 - `hidden-item.php` — CLI entry.
 - `src/` — small OOP core: `Grid`, `Position`, `PathSimulator`, `HiddenItemResolver`, `CliRenderer`.
-- `grids/` — optional sample grid files.
-
-## Note on the sample numbers in the brief
-
-The default grid matches the diagram shape with the **top-right** cell opened to `.` so `B = 3` succeeds; that yields **every** off-path `.` for `2 3 1`. For the **same two coordinates** as the brief, run with `grids/instruksi-match.txt` (see examples above).
+- `grids/task2-official.txt` — default **TASK 2** map from the specification (`#` / `.` / `X`).
+- `grids/` — additional sample grids for tests and demos.

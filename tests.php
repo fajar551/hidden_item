@@ -25,6 +25,20 @@ function assert_same(mixed $a, mixed $b, string $msg): void
     }
 }
 
+// --- Official TASK 2 grid (8×6) from specification ---
+$officialRaw = file_get_contents(__DIR__ . '/grids/task2-official.txt') ?: '';
+$official = Grid::fromString($officialRaw);
+assert_same($official->height(), 6, 'official grid height');
+assert_same($official->width(), 8, 'official grid width');
+assert_same($official->cellAt(new Position(4, 1)), 'X', 'official start X at row 5 col 2 (1-based)');
+$officialFirst = trim(explode("\n", $officialRaw)[0] ?? '');
+assert_same($officialFirst, '########', 'official top wall');
+
+$offSim = new PathSimulator($official);
+[$offOk, , $offErr] = $offSim->simulate(1, 2, 1);
+assert_true($offOk, '1,2,1 should succeed on official TASK2 grid');
+assert_true($offErr === null, 'no simulator error on success');
+
 // --- Grid parsing (spaced and compact) ---
 $g1 = Grid::fromString(". #\nX .");
 assert_same($g1->height(), 2, 'height spaced');
